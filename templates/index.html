@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login / Register - AI Resume Analyser</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+<body>
+
+    <!-- Top Navigation Links -->
+    <div class="about-link">
+        <a href="/about"><i class='bx bx-info-circle'></i> About</a>
+    </div>
+
+    <div class="admin-link">
+        <a href="#" onclick="openAdminPopup()"><i class='bx bx-shield'></i> Admin Login</a>
+    </div>
+
+    <!-- Glowing Neon Login/Register Box -->
+    <div class="container" id="container">
+
+        <!-- LOGIN FORM -->
+        <div class="form-box login">
+            <form action="/login" method="POST">
+                <h1>Login</h1>
+                <div class="input-box">
+                    <i class='bx bxs-user'></i>
+                    <input type="text" name="username" placeholder="Username" required>
+                </div>
+                <div class="input-box">
+                    <i class='bx bxs-lock-alt'></i>
+                    <input type="password" name="password" placeholder="Password" required>
+                </div>
+                <button type="submit" class="btn">Submit</button>
+
+                <div class="form-footer">
+                    <a href="#" onclick="openForgotPopup()" class="footer-left">Forgot Password ?</a>
+                    <a href="#" class="footer-right register-trigger">Register</a>
+                </div>
+            </form>
+        </div>
+
+        <!-- REGISTER FORM -->
+        <div class="form-box register">
+            <form action="/register" method="POST">
+                <h1>Register</h1>
+                <div class="input-box">
+                    <i class='bx bxs-user'></i>
+                    <input type="text" name="username" placeholder="Username" required>
+                </div>
+                <div class="input-box">
+                    <i class='bx bxs-envelope'></i>
+                    <input type="email" name="email" placeholder="Email" required>
+                </div>
+                <div class="input-box">
+                    <i class='bx bxs-lock-alt'></i>
+                    <input type="password" name="password" placeholder="Password" required>
+                </div>
+                <button type="submit" class="btn">Submit</button>
+
+                <div class="form-footer">
+                    <a href="#" class="footer-left login-trigger">Already registered?</a>
+                    <a href="#" class="footer-right login-trigger">Login</a>
+                </div>
+            </form>
+        </div>
+
+    </div>
+
+    <!-- Forgot Password Overlay Popup -->
+    <div class="admin-overlay" id="forgotOverlay">
+        <div class="admin-popup">
+            <button class="close-btn" onclick="closeForgotPopup()">
+                <i class='bx bx-x'></i>
+            </button>
+            <h2><i class='bx bx-key'></i> Reset Password</h2>
+            <p>Enter your username and new password</p>
+            <div class="admin-input">
+                <i class='bx bxs-user'></i>
+                <input type="text" id="resetUser" placeholder="Enter Username">
+            </div>
+            <div class="admin-input">
+                <i class='bx bxs-lock-alt'></i>
+                <input type="password" id="resetNewPass" placeholder="Enter New Password">
+            </div>
+            <div class="reset-status" id="resetStatus" style="display: none; font-size: 13px; margin-bottom: 15px;"></div>
+            <button class="admin-login-btn" onclick="handlePasswordReset()">
+                Reset Password
+            </button>
+        </div>
+    </div>
+
+    <!-- Admin Overlay Popup -->
+    <div class="admin-overlay" id="adminOverlay">
+        <div class="admin-popup">
+            <button class="close-btn" onclick="closeAdminPopup()">
+                <i class='bx bx-x'></i>
+            </button>
+            <h2><i class='bx bx-shield'></i> Admin Login</h2>
+            <p>Only authorized access</p>
+            <div class="admin-input">
+                <i class='bx bxs-user'></i>
+                <input type="text" id="adminUser" placeholder="Admin Username">
+            </div>
+            <div class="admin-input">
+                <i class='bx bxs-lock-alt'></i>
+                <input type="password" id="adminPass" placeholder="Admin Password">
+            </div>
+            <div class="error-msg" id="adminError">
+                ❌ Invalid credentials!
+            </div>
+            <button class="admin-login-btn" onclick="adminLogin()">
+                Login as Admin
+            </button>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - AI Resume Analyser</title>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-logo">
+            <i class='bx bx-analyse'></i>
+            <span class="logo-text">AI Resume</span>
+        </div>
+
+        <ul class="sidebar-menu">
+            <li class="active">
+                <a href="/dashboard">
+                    <i class='bx bxs-dashboard'></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            <li>
+                <a href="/upload">
+                    <i class='bx bx-upload'></i>
+                    <span>Upload Resume</span>
+                </a>
+            </li>
+            <li>
+                <a href="/result">
+                    <i class='bx bx-bar-chart-alt-2'></i>
+                    <span>My Results</span>
+                </a>
+            </li>
+            <li>
+                <a href="/profile">
+                    <i class='bx bxs-user'></i>
+                    <span>Profile</span>
+                </a>
+            </li>
+            <li>
+                <a href="/about">
+                    <i class='bx bx-info-circle'></i>
+                    <span>About</span>
+                </a>
+            </li>
+        </ul>
+
+        <!-- Logout at Bottom -->
+        <div class="sidebar-logout">
+            <a href="/logout">
+                <i class='bx bx-log-out'></i>
+                <span>Logout</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content" id="mainContent">
+
+        <!-- Navbar -->
+        <nav class="navbar">
+            <div class="nav-left">
+                <!-- Toggle Button -->
+                <button class="toggle-btn" id="toggleBtn">
+                    <i class='bx bx-menu'></i>
+                </button>
+                <h2>Dashboard</h2>
+            </div>
+            <div class="nav-right">
+                <span>Welcome, {{username}} 👋</span>
+            </div>
+        </nav>
+
+        <!-- Cards -->
+        <div class="card">
+    <i class='bx bx-file'></i>
+    <h3>Resumes Analysed</h3>
+    <p>{{ total_resumes }}</p>
+</div>
+<div class="card">
+    <i class='bx bx-star'></i>
+    <h3>Average Score</h3>
+    <p>{{ avg_score }}%</p>
+</div>
+<div class="card">
+    <i class='bx bx-check-circle'></i>
+    <h3>Latest Score</h3>
+    <p>{{ skills_matched }}%</p>
+</div>
+
+        <!-- Upload Section -->
+        <div class="upload-section">
+            <h2>Analyse Your Resume</h2>
+            <p>Upload your resume and get instant AI feedback!</p>
+            <a href="/upload" class="upload-btn">
+                <i class='bx bx-upload'></i> Upload Resume
+            </a>
+        </div>
+
+    </div>
+
+    <script>
+        const toggleBtn = document.getElementById('toggleBtn');
+        const sidebar = document.getElementById('sidebar');
+        const mainContent = document.getElementById('mainContent');
+
+        toggleBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('collapsed');
+            mainContent.classList.toggle('expanded');
+        });
+    </script>
+
+</body>
+</html>

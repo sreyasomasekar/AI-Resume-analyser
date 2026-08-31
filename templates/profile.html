@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - AI Resume Analyser</title>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <style>
+        .profile-container {
+            background: #fff;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 600px;
+            margin: 0 auto;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            background: #7494ec;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+        .profile-avatar i {
+            font-size: 50px;
+            color: #fff;
+        }
+        .profile-name {
+            text-align: center;
+            font-size: 24px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        .profile-email {
+            text-align: center;
+            color: #777;
+            margin-bottom: 30px;
+        }
+        .profile-info {
+            background: #f0f2ff;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+        .profile-info h4 {
+            font-size: 13px;
+            color: #888;
+            margin-bottom: 5px;
+        }
+        .profile-info p {
+            font-size: 16px;
+            color: #333;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-logo">
+            <i class='bx bx-analyse'></i>
+            <span class="logo-text">AI Resume</span>
+        </div>
+        <ul class="sidebar-menu">
+            <li>
+                <a href="/dashboard">
+                    <i class='bx bxs-dashboard'></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            <li>
+                <a href="/upload">
+                    <i class='bx bx-upload'></i>
+                    <span>Upload Resume</span>
+                </a>
+            </li>
+            <li>
+                <a href="/result">
+                    <i class='bx bx-bar-chart-alt-2'></i>
+                    <span>My Results</span>
+                </a>
+            </li>
+            <li class="active">
+                <a href="/profile">
+                    <i class='bx bxs-user'></i>
+                    <span>Profile</span>
+                </a>
+            </li>
+            <li>
+                <a href="/about">
+                    <i class='bx bx-info-circle'></i>
+                    <span>About</span>
+                </a>
+            </li>
+        </ul>
+        <div class="sidebar-logout">
+            <a href="/logout">
+                <i class='bx bx-log-out'></i>
+                <span>Logout</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content" id="mainContent">
+        <nav class="navbar">
+            <div class="nav-left">
+                <button class="toggle-btn" id="toggleBtn">
+                    <i class='bx bx-menu'></i>
+                </button>
+                <h2>My Profile</h2>
+            </div>
+            <div class="nav-right">
+                <span>Welcome, {{ username }} 👋</span>
+            </div>
+        </nav>
+
+        <div class="profile-container">
+            <div class="profile-avatar">
+                <i class='bx bxs-user'></i>
+            </div>
+            <div class="profile-name">{{ username }}</div>
+            <div class="profile-email">{{ email }}</div>
+
+            <div class="profile-info">
+                <h4>Username</h4>
+                <p>{{ username }}</p>
+            </div>
+            <div class="profile-info">
+                <h4>Email</h4>
+                <p>{{ email }}</p>
+            </div>
+            <div class="profile-info">
+                <h4>Member Since</h4>
+                <p>{{ created_at }}</p>
+            </div>
+            <div class="profile-info">
+                <h4>Total Resumes Analysed</h4>
+                <p>{{ total_resumes }}</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const toggleBtn = document.getElementById('toggleBtn');
+        const sidebar = document.getElementById('sidebar');
+        const mainContent = document.getElementById('mainContent');
+        toggleBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('collapsed');
+            mainContent.classList.toggle('expanded');
+        });
+    </script>
+</body>
+</html>

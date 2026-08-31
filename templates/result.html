@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Result - AI Resume Analyser</title>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/result.css') }}">
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-logo">
+            <i class='bx bx-analyse'></i>
+            <span class="logo-text">AI Resume</span>
+        </div>
+
+        <ul class="sidebar-menu">
+            <li>
+                <a href="/dashboard">
+                    <i class='bx bxs-dashboard'></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            <li>
+                <a href="/upload">
+                    <i class='bx bx-upload'></i>
+                    <span>Upload Resume</span>
+                </a>
+            </li>
+            <li class="active">
+                <a href="/result">
+                    <i class='bx bx-bar-chart-alt-2'></i>
+                    <span>My Results</span>
+                </a>
+            </li>
+            <li>
+                <a href="/profile">
+                    <i class='bx bxs-user'></i>
+                    <span>Profile</span>
+                </a>
+            </li>
+            <li>
+                <a href="/about">
+                    <i class='bx bx-info-circle'></i>
+                    <span>About</span>
+                </a>
+            </li>
+        </ul>
+
+        <div class="sidebar-logout">
+            <a href="/logout">
+                <i class='bx bx-log-out'></i>
+                <span>Logout</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content" id="mainContent">
+
+        <!-- Navbar -->
+        <nav class="navbar">
+            <div class="nav-left">
+                <button class="toggle-btn" id="toggleBtn">
+                    <i class='bx bx-menu'></i>
+                </button>
+                <h2>Analysis Result</h2>
+            </div>
+            <div class="nav-right">
+                <span>Welcome, {{username}}👋</span>
+            </div>
+        </nav>
+
+        <!-- Score Section -->
+        <div class="result-top">
+
+            <!-- Circle Score -->
+            <div class="score-card">
+                <h3>Resume Score</h3>
+                <div class="circle-box">
+                    <svg viewBox="0 0 36 36" class="circle-svg">
+                        <path class="circle-bg"
+                            d="M18 2.0845
+                            a 15.9155 15.9155 0 0 1 0 31.831
+                            a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                        <path class="circle-fill" id="circleFill"
+                            stroke-dasharray="75, 100"
+                            d="M18 2.0845
+                            a 15.9155 15.9155 0 0 1 0 31.831
+                            a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                    </svg>
+                    <div class="score-number">75%</div>
+                </div>
+                <p>Good Match!</p>
+            </div>
+
+            <!-- Quick Info -->
+            <div class="quick-info">
+                <div class="info-card green">
+                    <i class='bx bx-check-circle'></i>
+                    <div>
+                        <h4>Skills Matched</h4>
+                        <p>{{ (session.get('result', {}).get('matched', []) | length) }} out of {{ (session.get('result', {}).get('matched', []) | length) + (session.get('result', {}).get('missing', []) | length) }}</p>
+                    </div>
+                </div>
+                <div class="info-card red">
+                    <i class='bx bx-x-circle'></i>
+                    <div>
+                        <h4>Missing Skills</h4>
+                        <p>{{ (session.get('result', {}).get('missing', []) | length) }} skills missing</p>
+                    </div>
+                </div>
+                <div class="info-card blue">
+                    <i class='bx bx-file'></i>
+                    <div>
+                        <h4>Job Role</h4>
+                        <p>{{ session.get('job_role', 'Unknown') | title }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Skills Section -->
+        <div class="skills-section">
+
+            <!-- Matched Skills -->
+            <div class="skills-card">
+                <h3><i class='bx bx-check-circle'></i> Matched Skills</h3>
+                <div class="skills-list" id="matchedSkills">
+                    <span class="skill-tag green">Python</span>
+                    <span class="skill-tag green">Flask</span>
+                    <span class="skill-tag green">MySQL</span>
+                    <span class="skill-tag green">HTML</span>
+                    <span class="skill-tag green">CSS</span>
+                    <span class="skill-tag green">JavaScript</span>
+                </div>
+            </div>
+
+            <!-- Missing Skills -->
+            <div class="skills-card">
+                <h3><i class='bx bx-x-circle'></i> Missing Skills</h3>
+                <div class="skills-list" id="missingSkills">
+                    <span class="skill-tag red">Django</span>
+                    <span class="skill-tag red">Docker</span>
+                    <span class="skill-tag red">AWS</span>
+                    <span class="skill-tag red">REST API</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Suggestions -->
+        <div class="suggestions-card">
+            <h3><i class='bx bx-bulb'></i> AI Suggestions</h3>
+            <ul class="suggestion-list">
+                <li>
+                    <i class='bx bx-right-arrow-alt'></i>
+                    Add more projects related to Django and REST APIs
+                </li>
+                <li>
+                    <i class='bx bx-right-arrow-alt'></i>
+                    Learn Docker basics to improve your profile
+                </li>
+                <li>
+                    <i class='bx bx-right-arrow-alt'></i>
+                    Add a summary section at the top of your resume
+                </li>
+                <li>
+                    <i class='bx bx-right-arrow-alt'></i>
+                    Include your GitHub profile link
+                </li>
+            </ul>
+        </div>
+
+        <!-- Download Button -->
+        <div class="action-btns">
+            <a href="/upload" class="btn-outline">
+                <i class='bx bx-upload'></i> Analyse Another
+            </a>
+            <a href="/download_report" class="btn-fill">
+                <i class='bx bx-download'></i> Download Report
+            </a>
+        </div>
+
+    </div>
+
+     <script>
+        // Get result from Flask
+        const score = {{ session.get('result', {}).get('score', 0) }};
+        const matched = {{ session.get('result', {}).get('matched', []) | tojson }};
+        const missing = {{ session.get('result', {}).get('missing', []) | tojson }};
+        const suggestions = {{ session.get('result', {}).get('suggestions', []) | tojson }};
+
+        // Update score circle
+        document.getElementById('circleFill')
+            .setAttribute('stroke-dasharray', score + ', 100');
+        document.querySelector('.score-number')
+            .textContent = score + '%';
+
+        // Update matched skills
+        const matchedDiv = document.getElementById('matchedSkills');
+        matchedDiv.innerHTML = '';
+        matched.forEach(skill => {
+            matchedDiv.innerHTML += 
+                `<span class="skill-tag green">${skill}</span>`;
+        });
+
+        // Update missing skills
+        const missingDiv = document.getElementById('missingSkills');
+        missingDiv.innerHTML = '';
+        missing.forEach(skill => {
+            missingDiv.innerHTML += 
+                `<span class="skill-tag red">${skill}</span>`;
+        });
+
+        // Update suggestions
+        const sugList = document.querySelector('.suggestion-list');
+        sugList.innerHTML = '';
+        suggestions.forEach(sug => {
+            sugList.innerHTML += `
+                <li>
+                    <i class='bx bx-right-arrow-alt'></i>
+                    ${sug}
+                </li>`;
+        });
+
+        // Sidebar toggle
+        const toggleBtn = document.getElementById('toggleBtn');
+        const sidebar = document.getElementById('sidebar');
+        const mainContent = document.getElementById('mainContent');
+        toggleBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('collapsed');
+            mainContent.classList.toggle('expanded');
+        });
+    </script>
+
+</body>
+</html>

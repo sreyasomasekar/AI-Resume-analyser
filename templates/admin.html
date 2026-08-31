@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - AI Resume Analyser</title>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-logo">
+            <i class='bx bx-analyse'></i>
+            <span class="logo-text">Admin Panel</span>
+        </div>
+
+        <ul class="sidebar-menu">
+            <li class="active">
+                <a href="/admin">
+                    <i class='bx bxs-dashboard'></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            <li>
+                <a href="#" onclick="showSection('usersSection')">
+                    <i class='bx bxs-user-account'></i>
+                    <span>All Users</span>
+                </a>
+            </li>
+            <li>
+                <a href="#" onclick="showSection('resumesSection')">
+                    <i class='bx bx-file'></i>
+                    <span>All Resumes</span>
+                </a>
+            </li>
+            <li>
+                <a href="#" onclick="showSection('statsSection')">
+                    <i class='bx bx-bar-chart-alt-2'></i>
+                    <span>Statistics</span>
+                </a>
+            </li>
+            <li>
+                <a href="/about">
+                    <i class='bx bx-info-circle'></i>
+                    <span>About</span>
+                </a>
+            </li>
+        </ul>
+
+        <div class="sidebar-logout">
+            <a href="/logout">
+                <i class='bx bx-log-out'></i>
+                <span>Logout</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content" id="mainContent">
+
+        <!-- Navbar -->
+        <nav class="navbar">
+            <div class="nav-left">
+                <button class="toggle-btn" id="toggleBtn">
+                    <i class='bx bx-menu'></i>
+                </button>
+                <h2>Admin Dashboard</h2>
+            </div>
+            <div class="nav-right">
+                <span>Admin 👋</span>
+            </div>
+        </nav>
+
+        <!-- Stats Cards -->
+        <div class="cards" id="statsCards">
+            <div class="card">
+                <i class='bx bxs-user'></i>
+                <h3>Total Users</h3>
+                <p>{{ total_users }}</p>
+            </div>
+            <div class="card">
+                <i class='bx bx-file'></i>
+                <h3>Total Resumes</h3>
+                <p>{{ total_resumes }}</p>
+            </div>
+            <div class="card">
+                <i class='bx bx-analyse'></i>
+                <h3>Analysed Today</h3>
+                <p>{{ analysed_today }}</p>
+            </div>
+            <div class="card">
+                <i class='bx bx-star'></i>
+                <h3>Avg Score</h3>
+                <p>{{ avg_score }}%</p>
+            </div>
+        </div>
+
+        <!-- Users Section -->
+        <div class="section" id="usersSection">
+            <div class="section-header">
+                <h3><i class='bx bxs-user-account'></i> All Users</h3>
+                <input type="text" placeholder="Search users..."
+                class="search-input" id="userSearch"
+                onkeyup="searchTable('userTable', this.value)">
+            </div>
+            <div class="table-box">
+                <table id="userTable">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Username</th>
+                            <th>Email</th>
+                            <th>Joined</th>
+                            <th>Resumes</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for user in users %}
+                        <tr>
+                            <td>{{ loop.index }}</td>
+                            <td>{{ user[1] }}</td>
+                            <td>{{ user[2] }}</td>
+                            <td>{{ user[3].strftime('%d %b %Y') if user[3] else 'N/A' }}</td>
+                            <td>{{ user[4] }}</td>
+                            <td>
+                                <button class="del-btn"
+                                onclick="deleteUser({{ user[0] }}, this)">
+                                <i class='bx bx-trash'></i>
+                                </button>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Resumes Section -->
+        <div class="section" id="resumesSection">
+            <div class="section-header">
+                <h3><i class='bx bx-file'></i> All Resumes</h3>
+                <input type="text" placeholder="Search resumes..."
+                class="search-input"
+                onkeyup="searchTable('resumeTable', this.value)">
+            </div>
+            <div class="table-box">
+                <table id="resumeTable">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Username</th>
+                            <th>Job Role</th>
+                            <th>Score</th>
+                            <th>Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for resume in resumes %}
+                        <tr>
+                            <td>{{ loop.index }}</td>
+                            <td>{{ resume[1] }}</td>
+                            <td>{{ resume[2] }}</td>
+                            <td>
+                                {% if resume[3] >= 70 %}
+                                <span class="score-badge green">{{ resume[3] }}%</span>
+                                {% elif resume[3] >= 50 %}
+                                <span class="score-badge yellow">{{ resume[3] }}%</span>
+                                {% else %}
+                                <span class="score-badge red">{{ resume[3] }}%</span>
+                                {% endif %}
+                            </td>
+                            <td>{{ resume[4].strftime('%d %b %Y') if resume[4] else 'N/A' }}</td>
+                            <td>
+                                <button class="del-btn"
+                                onclick="deleteResume({{ resume[0] }}, this)">
+                                <i class='bx bx-trash'></i>
+                                </button>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Statistics Section -->
+        <div class="section" id="statsSection">
+            <div class="section-header">
+                <h3><i class='bx bx-bar-chart-alt-2'></i> Statistics</h3>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h4>Most Applied Role</h4>
+                    <p>{{ most_applied }}</p>
+                </div>
+                <div class="stat-card">
+                    <h4>Highest Score</h4>
+                    <p>{{ max_score }}%</p>
+                </div>
+                <div class="stat-card">
+                    <h4>Lowest Score</h4>
+                    <p>{{ min_score }}%</p>
+                </div>
+                <div class="stat-card">
+                    <h4>Total Analysis</h4>
+                    <p>{{ total_resumes }}</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Sidebar Toggle
+        const toggleBtn = document.getElementById('toggleBtn');
+        const sidebar = document.getElementById('sidebar');
+        const mainContent = document.getElementById('mainContent');
+
+        toggleBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('collapsed');
+            mainContent.classList.toggle('expanded');
+        });
+
+        // Show Section
+        function showSection(sectionId) {
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(s => s.style.display = 'none');
+            document.getElementById(sectionId).style.display = 'block';
+
+            // Update active menu
+            document.querySelectorAll('.sidebar-menu li')
+            .forEach(li => li.classList.remove('active'));
+            
+            if (event && event.currentTarget) {
+                event.currentTarget.classList.add('active');
+            }
+        }
+
+        // Delete Row (fallback if any)
+        function deleteRow(btn) {
+            if (confirm('Are you sure you want to delete?')) {
+                btn.closest('tr').remove();
+            }
+        }
+
+        // Delete User
+        function deleteUser(userId, btn) {
+            if (confirm('Are you sure you want to delete this user? All their resume analyses will also be deleted.')) {
+                fetch(`/delete_user/${userId}`, { method: 'POST' })
+                .then(res => {
+                    if (res.ok) {
+                        btn.closest('tr').remove();
+                        window.location.reload();
+                    } else {
+                        alert('Failed to delete user.');
+                    }
+                })
+                .catch(err => {
+                    console.error(err);
+                    alert('Error deleting user.');
+                });
+            }
+        }
+
+        // Delete Resume (Analysis Record)
+        function deleteResume(analysisId, btn) {
+            if (confirm('Are you sure you want to delete this analysis record?')) {
+                fetch(`/delete_analysis/${analysisId}`, { method: 'POST' })
+                .then(res => {
+                    if (res.ok) {
+                        btn.closest('tr').remove();
+                        window.location.reload();
+                    } else {
+                        alert('Failed to delete analysis record.');
+                    }
+                })
+                .catch(err => {
+                    console.error(err);
+                    alert('Error deleting analysis record.');
+                });
+            }
+        }
+
+        // Search Table
+        function searchTable(tableId, query) {
+            const rows = document.querySelectorAll
+            (`#${tableId} tbody tr`);
+            rows.forEach(row => {
+                const text = row.innerText.toLowerCase();
+                row.style.display =
+                text.includes(query.toLowerCase()) ? '' : 'none';
+            });
+        }
+
+        // Show all sections by default
+        document.querySelectorAll('.section')
+        .forEach(s => s.style.display = 'block');
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.env
+uploads/*.pdf
+uploads/*.doc
+uploads/*.docx
+!uploads/.gitkeep

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Resume - AI Resume Analyser</title>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/upload.css') }}">
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-logo">
+            <i class='bx bx-analyse'></i>
+            <span class="logo-text">AI Resume</span>
+        </div>
+
+        <ul class="sidebar-menu">
+            <li>
+                <a href="/dashboard">
+                    <i class='bx bxs-dashboard'></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            <li class="active">
+                <a href="/upload">
+                    <i class='bx bx-upload'></i>
+                    <span>Upload Resume</span>
+                </a>
+            </li>
+            <li>
+                <a href="/result">
+                    <i class='bx bx-bar-chart-alt-2'></i>
+                    <span>My Results</span>
+                </a>
+            </li>
+            <li>
+                <a href="/profile">
+                    <i class='bx bxs-user'></i>
+                    <span>Profile</span>
+                </a>
+            </li>
+            <li>
+                <a href="/about">
+                    <i class='bx bx-info-circle'></i>
+                    <span>About</span>
+                </a>
+            </li>
+        </ul>
+
+        <div class="sidebar-logout">
+            <a href="/logout">
+                <i class='bx bx-log-out'></i>
+                <span>Logout</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content" id="mainContent">
+
+        <!-- Navbar -->
+        <nav class="navbar">
+            <div class="nav-left">
+                <button class="toggle-btn" id="toggleBtn">
+                    <i class='bx bx-menu'></i>
+                </button>
+                <h2>Upload Resume</h2>
+            </div>
+            <div class="nav-right">
+                <span>Welcome, {{username}}👋</span>
+            </div>
+        </nav>
+
+        <!-- Upload Box -->
+        <div class="upload-container">
+
+            <!-- FORM starts here -->
+            <form action="/analyse" method="POST"
+            enctype="multipart/form-data" id="uploadForm">
+
+            <!-- Drag & Drop Area -->
+            <div class="upload-box" id="uploadBox">
+                <i class='bx bx-cloud-upload'></i>
+                <h3>Drag & Drop your Resume here</h3>
+                <p>Supports PDF, DOC, DOCX files only</p>
+                <label for="fileInput" class="browse-btn">
+                    Browse File
+                </label>
+                <input type="file" id="fileInput"
+                name="fileInput"
+                accept=".pdf,.doc,.docx" hidden>
+                <div class="file-name" id="fileName">
+                    No file chosen
+                </div>
+            </div>
+
+            <!-- Job Role Input -->
+            <div class="job-role-box">
+                <label>Target Job Role</label>
+                <div class="input-box">
+                    <i class='bx bx-briefcase'></i>
+                    <input type="text"
+                    id="jobRole"
+                    name="jobRole"
+                    placeholder="e.g. Python Developer, Data Analyst...">
+                </div>
+            </div>
+
+            <!-- Analyse Button -->
+            <button type="submit" class="analyse-btn"
+            id="analyseBtn">
+                <i class='bx bx-analyse'></i>
+                Analyse Resume
+            </button>
+
+            </form>
+            <!-- FORM ends here -->
+
+        </div>
+    </div>
+
+    <script>
+        // Sidebar Toggle
+        const toggleBtn = document.getElementById('toggleBtn');
+        const sidebar = document.getElementById('sidebar');
+        const mainContent = document.getElementById('mainContent');
+
+        toggleBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('collapsed');
+            mainContent.classList.toggle('expanded');
+        });
+
+        // File Upload
+        const fileInput = document.getElementById('fileInput');
+        const fileName = document.getElementById('fileName');
+        const uploadBox = document.getElementById('uploadBox');
+
+        fileInput.addEventListener('change', () => {
+            if (fileInput.files.length > 0) {
+                fileName.textContent = fileInput.files[0].name;
+                uploadBox.classList.add('file-selected');
+            }
+        });
+
+        // Drag & Drop
+        uploadBox.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadBox.classList.add('drag-over');
+        });
+
+        uploadBox.addEventListener('dragleave', () => {
+            uploadBox.classList.remove('drag-over');
+        });
+
+        uploadBox.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadBox.classList.remove('drag-over');
+            const file = e.dataTransfer.files[0];
+            if (file) {
+                fileInput.files = e.dataTransfer.files;
+                fileName.textContent = file.name;
+                uploadBox.classList.add('file-selected');
+            }
+        });
+
+        // Validate before submit
+        document.getElementById('analyseBtn')
+        .addEventListener('click', (e) => {
+            const job = document.getElementById('jobRole').value;
+            if (!fileInput.files.length) {
+                e.preventDefault();
+                alert('Please upload a resume first!');
+                return;
+            }
+            if (!job) {
+                e.preventDefault();
+                alert('Please enter a job role!');
+                return;
+            }
+        });
+    </script>
+
+</body>
+</html>
